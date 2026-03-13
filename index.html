@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Krishang Shukla</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <style>
+        @font-face {
+                font-family: 'Zalando_Sans_Expanded';
+                src: url("C:/Users/krish/OneDrive/Documents/Krish Shukla's Personal Portfolio/Zalando_Sans_Expanded/static/ZalandoSansExpanded-Black.ttf") format('truetype');
+                font-style: normal;
+                font-display: block;
+            }
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+            }
+            header {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                background: #333;
+                color: #fff;
+                padding: 1rem;
+                font-family: 'Zalando_Sans_Expanded', Arial, sans-serif;
+                text-align: center;
+                z-index: 1000;
+            }
+            header a {
+                color: #fff;
+                text-decoration: none;
+                cursor: pointer;
+            }
+            
+            header a:hover {
+                opacity: 0.8;
+            }
+            #splash-screen {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: #333;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                gap: 0;
+                z-index: 9999;
+                transition: opacity 1s ease-out;
+                padding-bottom: 20rem;
+            }
+            #splash-screen h1 {
+                color: #fff;
+                font-size: 3rem;
+                font-family: 'Zalando_Sans_Expanded', Arial, sans-serif;
+                text-align: center;
+            }
+            #splash-screen img {
+                width: 700px;
+                height: auto;
+            }
+            #splash-screen.fade-out {
+                opacity: 0;
+            }
+            #nav-wrapper {
+                position: fixed;
+                top: 50%;
+                right: -.5rem;
+                transform: translateY(-50%);
+                z-index:1000;
+                transition: top 0.5s ease, right 0.5s ease, transform 0.5s ease;
+            }
+            #main-nav{
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+                background: rgba(68,68,68,0.3);
+                backdrop-filter: blur(10px);
+                padding: 1.5rem 1rem;
+                border-radius: 10px;
+                transition: padding 0.4s ease, border-radius 0.4s ease;
+            }
+            #nav-wrapper.top-nav {
+                top: 4.5rem;
+                right: 50%;
+                transform: translateX(50%);
+            }
+            #nav-wrapper.top-nav #main-nav {
+                flex-direction: row;
+                padding: 0.75rem 1.25rem;
+                border-radius: 999px;
+            }
+            #nav-wrapper.top-nav a {
+                margin: 0;
+                padding: 0.5rem 0.9rem;
+                white-space: nowrap;
+            }
+            #main-nav a {
+                transition: background 0.3s ease, color 0.3s ease;
+            }
+            nav a {
+                display: block;
+                color: #fff;
+                text-decoration: none;
+                font-family: 'Zalando_Sans_Expanded', Arial, sans-serif;
+                padding: 0.8rem 1rem;
+                margin: 0.5rem 0;
+                border-radius: 5px;
+                transition: background 0.3s ease;
+                text-align: center;
+            }
+            nav a:hover {
+                background: rgba(255, 255, 255, 0.2);
+                color: #000;
+            }
+            
+            /* New section layout */
+            section {
+                min-height: 100vh;
+                padding-top: 4rem;
+                display: grid;
+                grid-template-columns: minmax(80px, 140px) 1fr;
+            }
+            
+            /* Left side - Title area */
+            .section-title-area {
+                position: sticky;
+                top: 4rem;
+                align-self: start;
+                height: calc(100vh - 4rem);
+                padding: 2rem 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-right: 2px solid rgba(0, 0, 0, 0.2);
+            }
+            
+            .section-title-area h2 {
+                font-size: clamp(1.2rem, 2vw, 1.8rem);
+                letter-spacing: 0.15em;
+                font-family: 'Zalando_Sans_Expanded', Arial, sans-serif;
+                writing-mode: vertical-rl;
+                text-orientation: mixed;
+                transform: rotate(180deg);
+            }
+            
+            /* Right side - Content area */
+            .section-body {
+                padding: clamp(2rem, 5vw, 4rem);
+                max-width: 1100px;
+                margin-left: 0;
+                margin: 0 auto;
+            }
+            
+            .section-body p {
+                font-size: 1.1rem;
+                line-height: 1.8;
+                padding: 1.5rem;
+                border: 1px solid;
+                border-radius: 8px;
+            }
+
+            .home-layout {
+                display: grid;
+                grid-template-columns: 1.6fr 1fr;
+                grid-template-rows: auto 1 fr;
+                gap: clamp(2.5rem, 6vw, 5rem);
+                margin: 0 auto;
+                transform: translateX(-7rem);
+            }
+            
+            .content-text {
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .content-text p {
+                flex: 1;
+            }
+
+            .content-image {
+                width: 320px;
+                height: 420px;
+                overflow: hidden;
+                border-radius: 12px;
+                transform: translateY(5rem);
+                grid-column: 2/3;
+                grid-row: 1;
+            }
+            
+            .content-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 10px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s ease, scale 0.3s ease;
+                cursor: pointer;
+                will-change: transform;
+            }
+            
+            .content-image img:hover {
+                transform: scale(1.08);
+            }
+            
+            /* Section-specific colors */
+            #home {
+                background: #fff;
+                color: #000;
+            }
+            
+            #home .section-title-area {
+                border-right-color: rgba(0, 0, 0, 0.2);
+            }
+
+            .welcome {
+                font-family: 'Zalando_Sans_Expanded', Arial, sans-serif;
+                font-size: clamp(1.8rem, 3vw, 2.4rem);
+                margin-bottom: 1.25rem;
+                grid-column:1/-1;
+                grid-row: 1;
+                text-align: center;
+            }
+            
+            #home .section-body p {
+                border-color: #000;
+                text-align: left;
+                padding: 1.25rem;
+            }
+
+            .text-body {
+                display: flex;
+                grid-column: 1/2;
+                grid-row: 1;
+            }
+
+            .text-body p {
+                margin: 0;
+            }
+
+            #about {
+                background: #333;
+                color: #fff;
+                padding-right: 4rem;
+            }
+            
+            #about .section-title-area {
+                border-right-color: rgba(255, 255, 255, 0.2);
+            }
+            
+            #about .section-body p {
+                border-color: #fff;
+            }
+
+            .about-layout {
+                display: grid;
+                grid-template-columns: 1.5fr 3.5fr;
+                gap: 200px;
+                align-items: start;
+                max-width: 1500px;
+                margin: 0 auto; 
+            }
+
+            .about-collage {
+                position: relative;
+                width: 100%;
+                min-height: 500px;
+            }
+
+            .about-collage img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 10px;
+                cursor: pointer;
+                transition: transform .4s ease, box-shadow 0.4s ease;
+                will-change: transform;
+            }
+
+            .about-collage img:hover {
+                transform: scale(1.2);
+                z-index: 10;
+                box-shadow: 0 16px 40px rgba(0,0,0, 0.35);
+            }
+
+            .about-collage-item {
+                position: absolute;
+                width: 200px;
+                height: 240px;
+                overflow: hidden;
+                border-radius: 10px;
+                background: #fff;
+                padding: 8px;
+                box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+                transition: transform 0.4s ease, box-shadow .35s ease;
+                cursor: pointer;
+            }
+
+            .about-collage-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+            .about-collage-item:nth-child(1) {
+                top: 10px;
+                left: 20px;
+                transform: rotate(-8deg);
+            }
+            
+            .about-collage-item:nth-child(2) {
+                top: 60px;
+                left: 140px;
+                transform: rotate(6deg);
+            }
+            
+            .about-collage-item:nth-child(3) {
+                top: 180px;
+                left: 40px;
+                transform: rotate(4deg);
+            }
+            
+            .about-collage-item:nth-child(4) {
+                top: 220px;
+                left: 180px;
+                transform: rotate(-6deg);
+            }
+            
+            .about-collage-item:nth-child(5) {
+                top: 120px;
+                left: 90px;
+                transform: rotate(3deg);
+            }
+            
+            .about-collage-item:nth-child(6) {
+                top: 260px;
+                left: 120px;
+                transform: rotate(-3deg);
+            }
+
+
+            .about-collage-item:hover {
+                transform: scale(1.2) rotate(0deg);
+                z-index:50;
+                box-shadow: 0 16px 40px rgba(0, 0, 0, 0, .35);
+            }
+
+            .about-text {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .about-text p {
+                font-size: 15px;
+                line-height: 1.8;
+                padding: 1rem;
+                border: 1px solid #fff;
+                border-radius: 8px;
+                flex: 1;
+                background: rgba(255, 255, 255, 0.05);
+            }
+
+            /* ── Course Projects ── */
+            #courseProjects {
+                background: #FFF;
+                color: #000;
+            }
+            
+            #courseProjects .section-title-area {
+                border-right-color: rgba(0, 0, 0, 0.2);
+            }
+            
+            #courseProjects .section-body p {
+                border-color: #000;
+            }
+
+            /* Projects sub-nav */
+            .projects-subnav {
+                display: flex;
+                gap: 0;
+                margin-bottom: 2.5rem;
+                border-bottom: 2px solid rgba(0, 0, 0, 0.15);
+            }
+
+            .projects-subnav button {
+                font-family: 'Zalando_Sans_Expanded', Arial, sans-serif;
+                font-size: 0.85rem;
+                letter-spacing: 0.08em;
+                background: none;
+                border: none;
+                border-bottom: 3px solid transparent;
+                padding: 0.75rem 1.5rem;
+                cursor: pointer;
+                color: #888;
+                margin-bottom: -2px;
+                transition: color 0.25s ease, border-color 0.25s ease;
+                text-transform: uppercase;
+            }
+
+            .projects-subnav button:hover {
+                color: #000;
+            }
+
+            .projects-subnav button.active {
+                color: #000;
+                border-bottom-color: #000;
+            }
+
+            /* Project panels */
+            .projects-panel {
+                display: none;
+            }
+
+            .projects-panel.active {
+                display: block;
+            }
+
+            /* Project card grid */
+            .project-cards {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .project-card {
+                border: 1px solid rgba(0, 0, 0, 0.15);
+                border-radius: 10px;
+                overflow: hidden;
+                transition: box-shadow 0.25s ease, transform 0.25s ease;
+            }
+
+            .project-card:hover {
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+                transform: translateY(-3px);
+            }
+
+            /* Image area at top of card */
+            .project-card-image {
+                display: block;
+                width: 100%;
+                height: 180px;
+                overflow: hidden;
+                position: relative;
+                background: #e8e8e8;
+                text-decoration: none;
+            }
+
+            .project-card-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                transition: transform 0.4s ease;
+            }
+
+            .project-card-image:hover img {
+                transform: scale(1.06);
+            }
+
+            /* "View Project" overlay on hover */
+            .card-link-overlay {
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: background 0.3s ease;
+            }
+
+            .project-card-image:hover .card-link-overlay {
+                background: rgba(0, 0, 0, 0.35);
+            }
+
+            .card-link-overlay span {
+                font-family: 'Zalando_Sans_Expanded', Arial, sans-serif;
+                font-size: 0.72rem;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: #fff;
+                background: rgba(0,0,0,0.55);
+                padding: 0.45rem 1rem;
+                border-radius: 999px;
+                opacity: 0;
+                transform: translateY(6px);
+                transition: opacity 0.3s ease, transform 0.3s ease;
+                pointer-events: none;
+            }
+
+            .project-card-image:hover .card-link-overlay span {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            /* Placeholder shown when no image is set */
+            .project-card-image.no-image {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .project-card-image.no-image::after {
+                content: 'Image Coming Soon';
+                font-family: 'Zalando_Sans_Expanded', Arial, sans-serif;
+                font-size: 0.7rem;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: #aaa;
+            }
+
+            /* Card text content */
+            .project-card-content {
+                padding: 1.25rem 1.5rem 1.5rem;
+            }
+
+            .project-card-tag {
+                display: inline-block;
+                font-family: 'Zalando_Sans_Expanded', Arial, sans-serif;
+                font-size: 0.65rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                background: #333;
+                color: #fff;
+                padding: 0.2rem 0.6rem;
+                border-radius: 4px;
+                margin-bottom: 0.75rem;
+            }
+
+            .project-card h3 {
+                font-family: 'Zalando_Sans_Expanded', Arial, sans-serif;
+                font-size: 1rem;
+                letter-spacing: 0.05em;
+                margin-bottom: 0.6rem;
+            }
+
+            .project-card p {
+                font-size: 0.92rem;
+                line-height: 1.65;
+                color: #444;
+                border: none !important;
+                padding: 0 !important;
+                border-radius: 0 !important;
+            }
+
+            /* ── Experiences / Contact (unchanged) ── */
+            #experiences {
+                background: #333;
+                color: #fff;
+            }
+            
+            #experiences .section-title-area {
+                border-right-color: rgba(255, 255, 255, 0.2);
+            }
+            
+            #experiences .section-body p {
+                border-color: #fff;
+            }
+
+            #contact {
+                background: #FFF;
+                color: #000;
+            }
+            
+            #contact .section-title-area {
+                border-right-color: rgba(0, 0, 0, 0.2);
+            }
+            
+            #contact .section-body p {
+                border-color: #000;
+            }
+            
+            footer {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: #333;
+                color: #fff;
+                text-align: center;
+                padding: 1rem;
+                z-index: 999;
+            }
+
+            @media (max-width: 1200px) {
+                .section-body {
+                    padding-right: 4rem;
+                    padding-left: 4rem;
+                }
+                
+                nav {
+                    right: 1rem;
+                    padding: 1rem 0.75rem;
+                }
+            }
+            
+            @media (max-width: 992px) {
+                section {
+                    grid-template-columns: 1fr;
+                    text-align: center;
+                }
+
+                .about-layout {
+                    grid-template-columns: 1fr;
+                    gap: 20px;
+                }
+                
+                .home-layout {
+                    grid-template-columns: 1fr;
+    
+                }
+
+                .about-collage {
+                    height: 400px;
+                    margin-bottom: 2rem;
+                }
+
+                .about-text {
+                    padding-right: 0;
+                }
+
+                .content-text p {
+                    margin: 0 auto;
+                }
+                
+                .section-title-area {
+                    position: relative;
+                    height: auto;
+                    border-right: none;
+                    border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+                    padding: 2rem;
+                }
+                
+                .section-title-area h2 {
+                    writing-mode: horizontal-tb;
+                    transform: none;
+                }
+                
+                .section-body {
+                    padding: 4rem 3rem;
+                }
+                
+                .content-with-image {
+                    grid-template-columns: 1fr;
+                }
+
+                .projects-subnav {
+                    justify-content: center;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="splash-screen">
+            <img src="shark.gif" alt="shark">
+            <h1>Krish Shukla</h1>
+        </div>
+        <header>
+            <h1><a href="#home">KRISHANG SHUKLA</a></h1>
+        </header>
+        
+        <div id="nav-wrapper">
+            <nav id="main-nav">
+            <a href="#home">Home</a>
+            <a href="#about">About Me</a>
+            <a href="#courseProjects">Projects</a>
+            <a href="#experiences">Experiences</a>
+            <a href="#contact"> Contact</a>
+        </nav>
+        </div>
+        
+        <section id="home">
+            <div class="section-title-area">
+                <h2>HOME</h2>
+            </div>
+            <div class="section-body">
+                <div class="home-layout">
+                    <div class="content-text">
+                        <h1 class="welcome">Welcome!</h1>
+                        <div class="text-body">
+                        <p>My name is Krishang Shukla, or I go by Krish for short. I am currently a student at the 
+                            Georgia Institute of Technology pursuing a degree in Computational Media with a focus in People and Interaction Design.
+                        I have experienced many communities from different corners of the globe and have always been fascinated 
+                    by how upcoming technologies unite them all together. I aspire to study and apply my skills for all things Human-Computer 
+                    Interaction and people-oriented Computer Science. <br> <br> I would like to thank you for your time exploring my portfolio, and please do not hesitate to 
+                contact me for further inquieries!</p>
+                </div>
+                    </div>
+                    <div class="content-image">
+                        <img src="krishheadshot2.png" alt="Krish Shukla" id="profile-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="section-title-area">
+                <h2>ABOUT ME</h2>
+            </div>
+            <div class="section-body">
+                <div class="about-layout">
+                    <div class="about-collage">
+                    <div class="about-collage-item"><img src="krishcomicwall.png" alt="sideview"></div>
+                    <div class="about-collage-item"><img src="krishtemplebar.png" alt="sideview"></div>
+                    <div class="about-collage-item"><img src="skiing.png" alt="sideview"></div>
+                    <div class="about-collage-item"><img src="family.png" alt="sideview"></div>
+                    <div class="about-collage-item"><img src="drum.jpg" alt="sideview"></div>
+                    <div class="about-collage-item"><img src="trolley.png" alt="sideview"></div>
+                    </div>
+                <div class="about-text">
+                    <p>I grew up in a tranquil town of Ann Arbor, Michigan, developing my core principles, life lessons, and my future passions from 
+                        my family. My mother's divine talents in fine arts influenced my interest in creative design and my sister is an inspirational
+                    figure in my work ethic and organization. However, it is my father who became the most significant role model for me. Watching him
+                conduct meetings, organize data structures for his signal processing engineering, and collaborate with teams either remotely or in person
+            completely floored me. His Dell desktop PC setup, something usual for most, was such a fascinating device for five year old me. I needed to know
+        what was going on for the monitor to display what it did. This was when I wanted to pursue Computer Science.</p>
+                    <p>Flash forward a few years, I lived in Dublin, California for nine years. The change from the calm neighborhoods to 
+                        the rapidly-changing competitive urban environment was a vital step for my life. It was here where I found my love for the oceans, skiing, and 
+                    automobiles. Most of all, I found my calling for all things front-end in media development. Whether if it was for a high school course, personal project, 
+                    or an extracurricular, I enjoyed building interfaces for websites, apps, and games. <br> As a student at the Georgia Institute of Technology, I am now more 
+                    passionate in this field than ever, having applied concepts in visual design, interaction design, media studies and device architecture. I chose to study 
+                    Computational Media because it aligns with my desire to understand the evolutionary relationship dynamics of humans and interfaces of upcoming technologies. 
+                    I want to develop interfaces that not only appeal visually but also bridge the feasibility gaps between the generations of audiences and the latest devices. 
+                    With my degree, which I am expected to graduate with in December 2026, I hope to contribute with my skills in a variety of industries where digital communications 
+                    and digital user experience is significant.</p>
+                </div>
+            </div>
+            </div>
+        </section>
+        
+        <section id="courseProjects">
+            <div class="section-title-area">
+                <h2>PROJECTS</h2>
+            </div>
+            <div class="section-body">
+
+                <!-- Sub-nav -->
+                <div class="projects-subnav">
+                    <button class="active" data-panel="coding">Coding</button>
+                    <button data-panel="figma">Figma</button>
+                    <button data-panel="other">Other Projects</button>
+                </div>
+
+                <!-- Coding Panel -->
+                <div class="projects-panel active" id="panel-coding">
+                    <div class="project-cards">
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://youtu.be/AUGJ6A9OH-8" target="_blank" rel="noopener noreferrer">
+                                <img src="F1Vision.png" alt="f1">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">Database | Django | Python</span>
+                                <h3>F1 Vision</h3>
+                                <p>During the 2026 Georgia Tech Hackyltics Datathon, I worked with <a href="https://www.linkedin.com/in/anvith-bekal/">Anvith Bekal</a> to develop a Formula 1
+                                    racer tracking system for several Grand Prix events. The app is able to capture the live positions of every racer and identify their time gaps relative to other
+                                    racers. We completed this project in under 36 hours. I led the front-end and data visualizations of the project while Anvith led the backend and database refinement.    
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://github.com/KrishS88/wednesday-addams-chatbot.git" target="_blank" rel="noopener noreferrer">
+                                <img src="chatbot.png" alt="chatbot">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">Python | AI</span>
+                                <h3>Wednesday Addams AI Chatbot</h3>
+                                <p>I worked with a team (all members can be found in the repository) to develop a fully functional AI LLM Chatbot. We designed this chatbot to be themed around the popular 
+                                    character Wednesday Addams. With a custom profile of her face and overall dark palette, users can enjoy conversations as if they were speaking to Wednesday herself. I was a back-end 
+                                developer for this project.</p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://drive.google.com/drive/folders/1YC4QZNDJIWkPb4HmYYBvN1d7MLFKx3NW?usp=sharing" target="_blank" rel="noopener noreferrer">
+                                <img src="GBA.png" alt="chatbot">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">C | Docker</span>
+                                <h3>Games for the Gameboy Advance</h3>
+                                <p>In my Media Device Architectures course, I have learned how to develop fully functioning games using only C for the GBA. The above image is a 
+                                    boxing game I have created. To run this game, you will need to download Docker with Linux integrations. I have also developed other games, which will be 
+                                    hosted on here shortly.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://docs.google.com/presentation/d/1zTtdJYTDXpkN3K9EiDZNpK3rydS_sE5T4N8inVXyhQY/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+                                <img src="VRGame.png" alt="vr">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">JavaScript | Unity | Blender</span>
+                                <h3>Gallied Gales</h3>
+                                <p>For an Interactive Narrative project, our team (members found in the presentation) created a virtual reality game called Gallied Gales that conveys a 
+                                    message about the environment and corporate greed. I was responsible for modeling some of the assets, including campfires, bushes, telescopes, and landscaping
+                                    as well as assist in playtesting and audio development.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://jinxzed4vr.github.io/Alicias-Portfolio/index.html" target="_blank" rel="noopener noreferrer">
+                                <img src="alicia.png" alt="portfolio">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">HTML | CSS | JavaScript</span>
+                                <h3>Personal Portfolio - Alicia Beck</h3>
+                                <p>I developed a personal portfolio for Alicia Beck, a mixed-media artist and good friend of mine. The website showcases her works in slideshow and gallery format while also
+                                    including sections about herself and how to contact her.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://apark45654.github.io/Aframe_Assignment2/" target="_blank" rel="noopener noreferrer">
+                                <img src="Gotham.png" alt="gotham">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">JavaScript | HTML | A-frame</span>
+                                <h3>Wednesday Addams AI Chatbot</h3>
+                                <p>Using an modeling extension called A-frame, I designed a 3D scene in which a user can move the camera around the scene. The goal was to turn a 2D 
+                                    image into a 3D scene with depth, and my choice was to convert a silhouette of Gotham City into a 3D environment. The challenge was creating three
+                                dimensional models purely out of HTML-centered coding.</p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://memory-game-project-drab.vercel.app/" target="_blank" rel="noopener noreferrer">
+                                <img src="Matchit.png" alt="matchitgame">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">JavaScript | HTML | CSS | React</span>
+                                <h3>Yellow Jacket Match-It</h3>
+                                <p>For my Computational Media coursework, my team and I were tasked to create a website game. Our team made a time-based matching card game called 
+                                    "Yellow Jacket Match-It". The game features a stopwatch and a turn counter to help you record your best gameplay.</p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://github.com/AmanHail/TableSpot.git" target="_blank" rel="noopener noreferrer">
+                                <img src="tablespot.png" alt="tablespot">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">Python | Django</span>
+                                <h3>TableSpot</h3>
+                                <p>With a team, we developed a website that can search restaurants and eateries based on a user's preference of environment and location before
+                                    looking into food quality. TableSpot prioritizes customer experience for users when finding a restaurant, which is an excellent choice for those
+                                    who need venues or quality interiors for events. The repository is private.
+                                </p>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <!-- Figma Panel -->
+                <div class="projects-panel" id="panel-figma">
+                    <div class="project-cards">
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://www.figma.com/deck/AJZnfw1KhwuRBkqZdY1PJL" target="_blank" rel="noopener noreferrer">
+                                <img src="noonmoon.png" alt="Noon/Moon Cafe and Bar">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">Brand Marketing</span>
+                                <h3>Noon/Moon Cafe and Bar Marketing</h3>
+                                <p>Noon/Moon is a fictional eatery that is a cafe during daytime hours as well as a bar once the sun sets. Our team created brand marketing 
+                                and the designs for their digital and physical menus. I led development of the physical menu, the ideation of the logo, and assisted in 
+                                real life mockups.</p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://www.figma.com/proto/wde4GGNAhDP7W87kpzGn6K/ModSoc-Team-Demonstration?node-id=282-258&starting-point-node-id=282%3A258&t=XLZZjhlSlf9PGuH0-1" target="_blank" rel="noopener noreferrer">
+                                <img src="ModSoc.png" alt="ModSoc">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">Mobile App Prototype</span>
+                                <h3>ModSoc!</h3>
+                                <p>ModSoc! is a language learning application dedicated to teaching the latest modern lingo of English. This app is intended for international
+                                    students or new residents of the United States who want to better understand how the new generation speaks, especially on social media and 
+                                    in casual settings. I led the UI design of the app's quizzes and challenge sections.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://www.figma.com/design/DpovxbOJ4gUTHDX3YVkYga/Pearl-Jam-Tour-Poster---LMC-2720?node-id=0-1&t=OsjG1HNYkABdSqMY-1" target="_blank" rel="noopener noreferrer">
+                                <img src="TourPoster.png" alt="pearljam">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">Tour Poster Sample</span>
+                                <h3>Pearl Jam Tour Poster</h3>
+                                <p>For this project, I was tasked to create a tour poster or album cover of an artist to encapsulate the Gestalt principles that the artist had. As 
+                                    one of my favorite artists are Pearl Jam, I created a poster of a fictional tour they will go on this year.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://www.figma.com/proto/YbxSQUJAaySyLmnMMhi0Sn/One-Button-UI?node-id=3290-15&starting-point-node-id=3290%3A15&t=VuaSNphL65S2p4UQ-1" target="_blank" rel="noopener noreferrer">
+                                <img src="Gauge.png" alt="gauge">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">Mobile App Prototype</span>
+                                <h3>Gauge!</h3>
+                                <p>The goal for this project was to create a functional UI with one singular button. I created a game called Gauge, heavily inspired by the app Wavelength, which is
+                                    a social game to better know your friends by "gauging" how much of the prompt they would commit to or like. Whoever is closest to the gauge setter wins.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://www.figma.com/design/GIJ66saPuE35kdVUTd9KaY/Artifact--5--Retro-EVs?node-id=0-1&t=2U82f6ssFhzcfWs7-1" target="_blank" rel="noopener noreferrer">
+                                <img src="FutureArtifact.png" alt="A5">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">App Mockup</span>
+                                <h3>Future Artifact</h3>
+                                <p>For my Computational Media Capstone, I did extensive research on a sustainable future in which carbon-neutral fuels become the prime energy source, overpowering lithium batteries. As such, 
+                                    the EV market is not as viable in this future and this artifact showcases an old bidding site for once expensive electric vehicles now sold for very small prices. The rest of this project can be
+                                    found in the Other Projects section.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://www.figma.com/proto/UMBsgrfnEpYtisM7v7OPNl/SAF-Flyer?node-id=1-3&p=f&t=Wfmen3jAxy2ZbcVk-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noopener noreferrer">
+                                <img src="SAF.png" alt="SAF">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">Flyer</span>
+                                <h3>Sai Arts Foundation Blanket Drive</h3>
+                                <p>To spread awareness of the Annual Blanket Drive hosted by Sai Arts Foundation, I designed a printable flyer that also provides socials to learn more about the organization. 
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://www.figma.com/design/2IYPCCQ1fGFbIRjn7kD6Sp/LMC2720-Project-1---Krishang-Shukla?node-id=0-1&t=NU9wC1ZcOAVUFyS9-1" target="_blank" rel="noopener noreferrer">
+                                <img src="AudioLearning.png" alt="audio">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">Mobile App UI</span>
+                                <h3>Visual Design Prototype</h3>
+                                <p>The purpose of this design is to showcase a UI with minimal text and is color blind accessible. This UI showcases an app in which you can learn languages through recording and 
+                                    pronounciation, hence the voice spectrum representing the progress of the user. 
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://www.figma.com/proto/N0Wa5TPewhd0XwGaGJMqBB/Design-Systems?node-id=454-1276&starting-point-node-id=454%3A1276&scaling=contain&content-scaling=fixed&t=g4ApZFta5Z4KaOXL-1" target="_blank" rel="noopener noreferrer">
+                                <img src="Pinterest.png" alt="pinterest">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">W.I.P.</span>
+                                <h3>Pinterest AI Detection and Reporting</h3>
+                                <p>For this project, my team and I are working to design a system that Pinterest lacks, which is an efficient detection of AI generated content. We are still
+                                    implementing key features such as pin filtering, GPTZero pin validation, and enhancing the report system for AI generated content. 
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image" href="https://www.figma.com/design/gsKjfMbhTXT0EGMVCVvFPs/Prototypes-of-Player-Tracking-System?node-id=0-1&t=BOZPMjHJZtLUXh4J-1" target="_blank" rel="noopener noreferrer">
+                                <img src="JVPrototypes.png" alt="jv5">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">W.I.P.</span>
+                                <h3>JerseyVision Sprint Prototypes</h3>
+                                <p>These are the low and middle fidelity prototypes for what the expected UI and model design should look like by the halfway point of our project timeline. The full interactable project will be released
+                                    in the Coding section soon.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Other Projects Panel -->
+                <div class="projects-panel" id="panel-other">
+                    <div class="project-cards">
+
+                        <div class="project-card">
+                            <a class="project-card-image no-image" href="#" target="_blank" rel="noopener noreferrer">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">Research</span>
+                                <h3>Other Project One</h3>
+                                <p>Replace this with a description of this project. This could be a research paper, media project, group collaboration, or anything else that doesn't fit the other categories.</p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image no-image" href="#" target="_blank" rel="noopener noreferrer">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">Media</span>
+                                <h3>Other Project Two</h3>
+                                <p>Replace this with a description of this project. This could be a research paper, media project, group collaboration, or anything else that doesn't fit the other categories.</p>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <a class="project-card-image no-image" href="#" target="_blank" rel="noopener noreferrer">
+                                <div class="card-link-overlay"><span>View Project</span></div>
+                            </a>
+                            <div class="project-card-content">
+                                <span class="project-card-tag">Collaboration</span>
+                                <h3>Other Project Three</h3>
+                                <p>Replace this with a description of this project. This could be a research paper, media project, group collaboration, or anything else that doesn't fit the other categories.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="experiences">
+            <div class="section-title-area">
+                <h2>EXPERIENCES</h2>
+            </div>
+            <div class="section-body">
+                <p>My additional projects will be displayed here.</p>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="section-title-area">
+                <h2>CONTACT</h2>
+            </div>
+            <div class="section-body">
+                <p>Get in touch with me.</p>
+            </div>
+        </section>
+        
+        <footer>
+            <p>&copy; Krishang Shukla</p>
+        </footer>
+        
+        <script>
+            // Splash screen fade out
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                splash.classList.add('fade-out');
+                setTimeout(() => {
+                    splash.remove();
+                }, 1000);
+            }, 2000);
+            
+            const homeSection = document.getElementById('home');
+            const navWrapper = document.getElementById('nav-wrapper');
+
+            const observer = new IntersectionObserver(
+                ([entry]) => {
+                    if (!entry.isIntersecting) {
+                        navWrapper.classList.add('top-nav');
+                    } else {
+                        navWrapper.classList.remove('top-nav');
+                    }
+                },
+                {
+                    threshold: 0.2
+                }
+            );
+            observer.observe(homeSection);
+
+            // Image movement on mouse move
+            const profileImg = document.getElementById('profile-img');
+            if (profileImg) {
+                const imageContainer = profileImg.parentElement;
+                const maxMove = 12;
+                
+                imageContainer.addEventListener('mousemove', (e) => {
+                    const rect = imageContainer.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    let moveX = (x - centerX) / 10;
+                    let moveY = (y - centerY) / 10;
+
+                    moveX = Math.max(-maxMove, Math.min(maxMove, moveX));
+                    moveY = Math.max(-maxMove, Math.min(maxMove, moveY));
+                    
+                    profileImg.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.08)`;
+                });
+                
+                imageContainer.addEventListener('mouseleave', () => {
+                    profileImg.style.transform = 'translate(0, 0) scale(1)';
+                });
+            }
+
+            // Course Projects sub-nav
+            const subnavBtns = document.querySelectorAll('.projects-subnav button');
+            const panels = document.querySelectorAll('.projects-panel');
+
+            subnavBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    subnavBtns.forEach(b => b.classList.remove('active'));
+                    panels.forEach(p => p.classList.remove('active'));
+
+                    btn.classList.add('active');
+                    document.getElementById('panel-' + btn.dataset.panel).classList.add('active');
+                });
+            });
+        </script>
+    </body>
+    </html>
